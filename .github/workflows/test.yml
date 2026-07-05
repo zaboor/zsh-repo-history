@@ -1,0 +1,22 @@
+name: Tests
+
+# Run whenever someone pushes to main, or opens/updates a pull request -
+# so a PR shows a pass/fail check before anyone has to run tests by hand.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # This project is macOS-only (BSD `md5`, BSD `date -r`), so it must run
+    # on a macOS runner, not GitHub's default Linux (ubuntu-latest) one -
+    # the tests would fail on Linux for reasons unrelated to real bugs.
+    runs-on: macos-latest
+    steps:
+      # Standard first step for almost any workflow: clones the repo into
+      # the runner so later steps have the files to work with.
+      - uses: actions/checkout@v4
+
+      - name: Run test suite
+        run: bash tests/run.sh
